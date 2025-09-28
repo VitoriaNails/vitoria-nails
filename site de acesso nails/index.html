@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitória Ferreira - Nails Designer</title>
+    <style>
+        /* ---------------------------------------------------- */
+        /* Configurações Globais e Paleta de Cores */
+        /* ---------------------------------------------------- */
+        :root {
+            --cor-fundo-inicia: #F8E8EE; /* Rosa Claro muito suave (cor de base) */
+            --cor-texto: #FFFFFF; /* Branco puro para o texto */
+            --cor-destaque: #D1B3C4; /* Rosa um pouco mais escuro (cor da textura) */
+            --cor-sombra: rgba(0, 0, 0, 0.15); /* Sombra suave */
+            --cor-subtitulo: #4A4A4A; /* Cinza escuro para contraste nos títulos */
+        }
+
+        /* ---------------------------------------------------- */
+        /* EFEITO DE FUNDO COM TEXTURA (Textura de Glitter/Pontos em Movimento) */
+        /* ---------------------------------------------------- */
+        body {
+            font-family: 'Georgia', serif; 
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            text-align: center; 
+            min-height: 100vh; 
+            
+            /* Cor de Base */
+            background-color: var(--cor-fundo-inicia); 
+            
+            /* Textura de pontos/glitter, sutil, feita com gradientes repetidos */
+            background-image: 
+                radial-gradient(var(--cor-destaque) 1px, transparent 0),
+                radial-gradient(var(--cor-destaque) 1px, var(--cor-fundo-inicia) 0);
+            
+            /* Tamanho dos "ladrilhos" da textura (20px por 20px) */
+            background-size: 20px 20px; 
+
+            /* Aplicação da animação: move a textura lentamente na diagonal (30s) */
+            animation: textureFlow 30s linear infinite; 
+        }
+
+        /* Definição da Animação (Move a Posição da Textura) */
+        @keyframes textureFlow {
+            from {
+                background-position: 0 0; 
+            }
+            to {
+                background-position: 100% 100%; 
+            }
+        }
+        /* Fim do Fundo Animado com Textura */
+
+
+        /* ---------------------------------------------------- */
+        /* Layout e Conteúdo Principal */
+        /* ---------------------------------------------------- */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Seção de Apresentação (Header) */
+        /* ---------------------------------------------------- */
+        header {
+            padding: 40px 20px 20px;
+            /* Cor de destaque com ligeira transparência (85% de opacidade) */
+            background-color: rgba(209, 179, 196, 0.85); 
+            border-radius: 0 0 30px 30px; 
+            box-shadow: 0 4px 8px var(--cor-sombra);
+            /* Efeito "vidro fosco" sobre o fundo com textura */
+            backdrop-filter: blur(3px); 
+        }
+
+        /* Estilo Aplicado à LOGO (profile-image) */
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* Faz a logo/imagem ficar redonda */
+            object-fit: cover;
+            border: 4px solid var(--cor-fundo-inicia); 
+            margin-bottom: 15px;
+            background-color: transparent; /* Remove o fundo de cor cinza */
+            display: block; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Fim do Estilo da LOGO */
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            color: var(--cor-texto); 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Seção de Serviços */
+        /* ---------------------------------------------------- */
+        .services-section {
+            padding: 30px 20px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: var(--cor-subtitulo); 
+            text-transform: uppercase;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-item {
+            /* Fundo da caixa com ligeira transparência para ver a textura em movimento */
+            background-color: rgba(209, 179, 196, 0.85); 
+            color: var(--cor-texto); 
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px var(--cor-sombra);
+            transition: transform 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-3px); 
+        }
+
+        .service-item strong {
+            display: block;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Rodapé ou Chamada para Ação (Call to Action) */
+        /* ---------------------------------------------------- */
+        .cta {
+            padding: 20px;
+        }
+
+        .cta a {
+            display: block;
+            padding: 15px 30px;
+            margin-top: 20px;
+            background-color: var(--cor-destaque);
+            color: var(--cor-texto);
+            text-decoration: none;
+            border-radius: 50px; 
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px var(--cor-sombra);
+        }
+
+        .cta a:hover {
+            background-color: #A995A9; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="./img/logo.png" alt="Logo de Vitória Ferreira Nails Designer" class="profile-image">
+            
+            <h1>VITORIA FERREIRA</h1>
+            <p class="tagline">Especialista em Elegância e Durabilidade - **Nails Designer**</p>
+        </header>
+
+        <section class="services-section">
+            <h2>Meus Serviços Exclusivos</h2>
+            
+            <ul class="service-list">
+                <li class="service-item">
+                    <strong>Blindagem e banho de Gel</strong>
+                    <p>Reforço e proteção para suas unhas naturais.</p>
+                </li>
+                <li class="service-item">
+                    <strong>Manicure e Pedicure Spa</strong>
+                    <p>Cuidado completo para mãos e pés com técnicas relaxantes.</p>
+                </li>
+                <li class="service-item">
+                    <strong>Decoração Personalizada (Nail Art)</strong>
+                    <p>Artes exclusivas para o seu estilo.</p>
+                
+                </li>
+            </ul>
+
+            <div class="cta">
+                <p style="color: var(--cor-subtitulo); font-weight: bold;">Pronta para ter as unhas dos seus sonhos?</p>
+                <a href="https://api.whatsapp.com/send?phone=5544988448293&text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20com%20a%20Profissional%20Vitoria%20Ferreira." target="_blank">
+                    AGENDAR MEU HORÁRIO
+                </a>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>
